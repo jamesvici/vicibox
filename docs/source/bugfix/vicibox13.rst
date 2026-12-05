@@ -27,7 +27,9 @@ To apply the fix, run these commands as ``root``. The first command adds the set
 
 .. code-block:: console
 
-   grep -q slave_connections_needed_for_purge /etc/my.cnf.d/replication.cnf || sed -i '/^expire_logs_days/a loose-slave_connections_needed_for_purge = 0 # MariaDB 11.4+ only auto-purges binlogs once a replica has read them' /etc/my.cnf.d/replication.cnf
+   grep -q slave_connections_needed_for_purge /etc/my.cnf.d/replication.cnf || \
+     sed -i '/^expire_logs_days/a loose-slave_connections_needed_for_purge = 0' \
+     /etc/my.cnf.d/replication.cnf
    mariadb -e "SET GLOBAL slave_connections_needed_for_purge = 0; FLUSH BINARY LOGS;"
 
 To confirm the fix, run this command. Only the binary logs from the last 3 days should be listed.
