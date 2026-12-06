@@ -37,3 +37,5 @@ To confirm the fix, run this command. Only the binary logs from the last 3 days 
 .. code-block:: console
 
    ls -lh /var/lib/mysql/mysql-bin.*
+
+Thanks to Callcrazy from the ViciDial forums for reporting this issue and tracking down the cause.
